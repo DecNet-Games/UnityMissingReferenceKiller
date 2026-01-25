@@ -4,40 +4,52 @@ title: Home
 nav_order: 1
 ---
 
-# 🚫 Kill Missing References. Automatically.
+# Unity Missing Reference Killer
+**Professional Asset Integrity & Clean-up Tool for Unity**
 
-**Unity Missing Reference Killer** is the comprehensive solution for one of Unity's most annoying problems: broken asset references. 
-
-Stop wasting hours manually hunting down `Missing (Script)` or `None (Game Object)` in your Inspector. Detect, analyze, and fix conflicts across Scenes, Prefabs, and ScriptableObjects with a single click.
-
----
-
-## ⚡ Why Use This Tool?
-
-| Feature | The Old Way | The MRK Way |
-|:---|:---|:---|
-| **Detection** | Manually clicking every GameObject | **One-Click Scan** of entire project |
-| **Fixing** | Deleting components one by one | **Batch Fix** or **Safe Undo-able Fix** |
-| **Recovery** | Guessing what was missing | **Smart Suggestions** based on variable names |
-| **Safety** | Risking broken prefabs | **Preview Mode** before applying changes |
+The Missing Reference Killer is an editor extension designed to maintain project stability by detecting, analyzing, and resolving broken references across complex Unity projects. It ensures zero "Missing Script" errors or null references make it into your builds.
 
 ---
 
-## 🚀 Key Features
+## Core Capabilities
 
-### 🔍 Deep Scan Technology
-Locate missing scripts and null references in:
-- **Loaded Scenes** & **Unloaded Scenes** (Additive scanning)
-- **Prefabs** (including nested prefabs)
-- **ScriptableObjects** & Settings files
+### 🔍 Deep Recursive Scanning
+Iterates through the entire project database, including:
+- **Loaded Scenes**: Validates active hierarchy objects.
+- **Unloaded Scenes**: Opens scenes additively in the background to verify content without context switching.
+- **Prefabs**: Drills down into nested prefabs to find broken overrides.
+- **ScriptableObjects**: specific support for configuration assets and game events.
 
-### 🧠 Smart Assist AI
-Not sure what was supposed to be in that missing slot? The **Smart Assist** engine analyzes the variable name (e.g., `_playerHealth`) and suggests matching assets from your project.
+### 🛡️ Build Safety Processor
+Integrated `IPreprocessBuildWithReport` callback ensures no broken build leaves your editor.
+- **Auto-Scan on Build**: Automatically triggers a scan when you press "Build".
+- **Critical Abort**: Prevents the build process if critical "Missing Script" errors are detected, saving compile time and runtime crashes.
 
-### 🛡️ Non-Destructive Fixing
-All fixes are integrated with Unity's **Undo system**. Made a mistake? Just hit `Ctrl+Z`.
+### 🧩 Prefab Integrity Check
+Advanced logic (`MRK_PrefabIntegrity`) to detect subtle prefab corruption:
+- **Disconnected Prefabs**: Identifies instances that have lost the link to their source asset.
+- **Missing Assets**: Flags "Red Prefabs" where the source `.prefab` file was deleted.
 
-<div class="code-example" markdown="1">
-[Get it on the Asset Store](https://assetstore.unity.com/){: .btn .btn-purple .mr-2 }
-[View Documentation](./docs/getting-started.html){: .btn .btn-outline }
+### 🧠 Smart Assist & Resolution
+- **Fuzzy Matching**: Analyzes variable names (e.g., `_enemyTarget`) to suggest relevant assets from the database.
+- **Batch Fixing**: Fix hundreds of null references in one click.
+- **Preview System**: Review every change in a dedicated window before applying.
+- **Undo Integration**: All actions are registered with Unity's global Undo system (Ctrl+Z supported).
+
+---
+
+## Technical Specifications
+
+| Requirement | Details |
+|:---|:---|
+| **Unity Version** | 2021.3 LTS or newer |
+| **Pipeline** | Render Pipeline Independent (Built-in, URP, HDRP) |
+| **Platform** | Editor Tool (Windows/Mac/Linux) |
+| **Assembly** | Editor-only (Stripped from builds) |
+
+---
+
+<div class="actions">
+  <a href="./docs/getting-started.html" class="btn btn-purple">Get Started</a>
+  <a href="./docs/features/index.html" class="btn btn-outline">View Features</a>
 </div>

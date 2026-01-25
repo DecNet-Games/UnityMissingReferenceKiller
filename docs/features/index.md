@@ -6,10 +6,15 @@ has_children: true
 permalink: /docs/features
 ---
 
-# Features
+# Feature Overview
 
-Explore the powerful capabilities of the Unity Missing Reference Killer.
+Documentation for the core modules of the Missing Reference Killer.
 
-- [**Deep Scanner**](./scanner.html): Learn how we detect issues across your entire project.
-- [**Smart Assist**](./smart-assist.html): Discover the AI-driven suggestion engine.
-- [**Safe Fixer**](./fixer.html): Understand the Undo-integrated repair system.
+## Detection
+- [**Deep Scanner**](./scanner.html): How the recursive scanning engine works.
+- [**Prefab Integrity**](./prefab-integrity.html): Detecting disconnected and corrupted prefabs.
+- [**Build Safety**](./build-safety.html): Preventing broken builds automatically.
+
+## Resolution
+- [**Safe Fixer & Preview**](./fixer.html): The undo-safe repair workflow.
+- [**Smart Assist**](./smart-assist.html): AI-driven reference suggestions.

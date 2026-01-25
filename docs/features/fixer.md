@@ -2,31 +2,28 @@
 layout: default
 title: Safe Fixer
 parent: Features
-nav_order: 3
+nav_order: 4
 ---
 
-# Safe Fixer & Undo System
+# Safe Fixer & Preview System
 
-We understand that bulk-editing a project can be scary. That's why **Unity Missing Reference Killer** is built with "Safety First" architecture.
+The Fixing engine manages the resolution of issues. It is designed around the principle of "Trust but Verify".
 
-## Fix Types
+## Preview Window
+Before applying any bulk changes, the tool opens the **Preview Window** (`MRK_PreviewWindow`).
 
-### 1. Missing Script Removal (Red)
-- **Problem**: A GameObject has a component that no longer exists in the project.
-- **Fix**: The tool calls `GameObjectUtility.RemoveMonoBehavioursWithMissingScript`.
-- **Safety**: Fully undoable.
+- **List View**: Shows exactly what object will be touched and what action will be taken (e.g., "Remove Component", "Clear Property").
+- **Confirmation**: You must explicitly click **CONFIRM FIX ALL** to proceed.
 
-### 2. Null Reference Clearing (Yellow)
-- **Problem**: A field has a reference ID that points to a deleted asset (the "Missing" state).
-- **Fix**: The tool sets the property value to `null`, removing the "Missing" error state.
-- **Safety**: Uses `Undo.RecordObject` before modifying any property.
+## Fix Verification
+- **Missing Scripts**: Uses `GameObjectUtility.RemoveMonoBehavioursWithMissingScript`.
+- **Null Refs**: Serializes the object and explicitly sets the property to `null` to remove the "Missing" flag.
 
-## Undo Integration
-
-Every action taken by the tool is registered with Unity's global Undo system.
-
-- **Batch Undo**: If you fix 50 objects at once, they are grouped into a single Undo operation. Press `Ctrl+Z` once to revert all of them.
-- **Non-Destructive**: We never delete assets or files. We only modify serialized data within Scenes and Prefabs.
-
-> [!WARNING]
-> While the tool is safe, we always recommend using version control (Git, PlasticSCM) before performing bulk operations on large projects.
+## Undo Architecture
+The tool creates a dedicated Undo Group for every batch operation.
+```csharp
+Undo.SetCurrentGroupName("Batch Fix Missing References");
+// ... fix 100 objects ...
+Undo.CollapseUndoOperations(group);
+```
+This ensures that a single `Ctrl+Z` reverts the entire batch, keeping your project safe.
