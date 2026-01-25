@@ -1,6 +1,8 @@
 title: Unity Missing Reference Killer
 description: The ultimate tool to find and fix missing references in Unity.
-theme: just-the-docs
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
 
 url: https://DecNet-Games.github.io
 baseurl: /UnityMissingReferenceKiller
