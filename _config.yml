@@ -1,8 +1,12 @@
-title: Just the Docs Template
-description: A starter template for a Jeykll site using the Just the Docs theme!
+title: Unity Missing Reference Killer
+description: The ultimate tool to find and fix missing references in Unity.
 theme: just-the-docs
 
-url: https://just-the-docs.github.io
+url: https://DecNet-Games.github.io
+baseurl: /UnityMissingReferenceKiller
 
 aux_links:
-  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+  Unity Asset Store: https://assetstore.unity.com/
+  Support: https://github.com/DecNet-Games/UnityMissingReferenceKiller/issues
+
+color_scheme: dark
